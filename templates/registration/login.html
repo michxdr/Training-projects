@@ -1,17 +1,17 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Логін</title>
-</head>
-<body>
-    <h1>Увійти</h1>
+{% extends "base.html" %}
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Увійти</button>
-    </form>
+{% block title %}Увійти{% endblock %}
 
-    <a href="/accounts/register/">Немає акаунту? Зареєструватись</a>
-</body>
-</html>
+{% block content %}
+    <div class="form-card">
+        <h1>Увійти</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Увійти</button>
+            </div>
+        </form>
+        <p class="auth-link">Немає акаунту? <a href="{% url 'register' %}">Зареєструватись</a></p>
+    </div>
+{% endblock %}

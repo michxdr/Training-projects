@@ -3,12 +3,15 @@
 {% block title %}Редагувати: {{ post.title }}{% endblock %}
 
 {% block content %}
-    <h1>Редагувати: {{ post.title }}</h1>
-
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Зберегти</button>
-        <a href="{{ post.get_absolute_url }}">Скасувати</a>
-    </form>
+    <div class="form-card form-card-wide">
+        <h1>Редагувати статтю</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Зберегти</button>
+                <a href="{{ post.get_absolute_url }}" class="btn btn-ghost">Скасувати</a>
+            </div>
+        </form>
+    </div>
 {% endblock %}

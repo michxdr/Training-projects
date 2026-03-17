@@ -3,12 +3,15 @@
 {% block title %}Нова стаття{% endblock %}
 
 {% block content %}
-    <h1>Нова стаття</h1>
-
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Створити</button>
-        <a href="{% url 'post_list' %}">Скасувати</a>
-    </form>
+    <div class="form-card form-card-wide">
+        <h1>Нова стаття</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Створити</button>
+                <a href="{% url 'post_list' %}" class="btn btn-ghost">Скасувати</a>
+            </div>
+        </form>
+    </div>
 {% endblock %}
